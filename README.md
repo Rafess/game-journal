@@ -26,6 +26,7 @@ The backend foundation is being developed.
 ## Tech Stack
 
 ### Backend
+
 - Node.js
 - Express
 - TypeScript
@@ -33,12 +34,14 @@ The backend foundation is being developed.
 - MySQL
 
 ### Frontend
+
 - React
 - TypeScript
-- Vite *(planned)*
+- Vite _(planned)_
 
 ### External Integrations
-- RAWG Video Games Database API *(planned)*
+
+- RAWG Video Games Database API _(planned)_
 
 ## Getting Started
 
@@ -118,9 +121,9 @@ The API will be available at:
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
-| --- | --- | --- |
-| GET | `/health` | Checks whether the API is running |
+| Method | Endpoint  | Description                       |
+| ------ | --------- | --------------------------------- |
+| GET    | `/health` | Checks whether the API is running |
 
 ### Health Check
 
@@ -153,7 +156,8 @@ game-journal/
 │   │   ├── modules/
 │   │   ├── shared/
 │   │   ├── app.ts
-│   │   └── server.ts
+│   │   ├── server.ts
+│   │   └── test
 │   ├── .env.example
 │   ├── package.json
 │   ├── prisma.config.ts
