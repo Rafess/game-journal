@@ -1,173 +1,60 @@
 # GameJournal
 
-**GameJournal** is a video game discovery and personal gaming journal platform where players can explore games, organize their gaming backlog, track their progress, and share their opinions through ratings and reviews.
+Aplicação full stack em Next.js para descoberta de jogos e gerenciamento de biblioteca pessoal. A interface, as rotas HTTP e o acesso ao banco são executados pelo mesmo projeto Next.js.
 
-This project is being built as a full-stack portfolio project, focusing on API development, database modeling, third-party integrations, and maintainable code.
+## Requisitos
 
-## Project Status
-
-🚧 **Work in Progress**
-
-The backend foundation is being developed.
-
-### Planned Features
-
-- [x] Express API with TypeScript
-- [x] MySQL database integration with Prisma ORM
-- [x] Initial game database model and migration
-- [x] API health check endpoint
-- [ ] Search and discover games through an external video game database API
-- [ ] Personal game library and backlog management
-- [ ] Game progress tracking
-- [ ] User ratings and reviews
-- [ ] User authentication and personal profiles
-- [ ] React frontend
-
-## Tech Stack
-
-### Backend
-
-- Node.js
-- Express
-- TypeScript
-- Prisma ORM
+- Node.js e npm
 - MySQL
+- Chave da API RAWG
 
-### Frontend
+## Configuração
 
-- React
-- TypeScript
-- Vite _(planned)_
+Crie um `.env` na raiz do projeto:
 
-### External Integrations
-
-- RAWG Video Games Database API _(planned)_
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js and npm
-- MySQL Server
-- Git
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/YOUR_USERNAME/game-journal.git
-cd game-journal
+```env
+DATABASE_HOST=localhost
+DATABASE_PORT=3306
+DATABASE_USER=gamejournal_user
+DATABASE_PASSWORD=sua_senha
+DATABASE_NAME=game_journal
+DATABASE_URL="mysql://gamejournal_user:sua_senha@localhost:3306/game_journal"
+SHADOW_DATABASE_URL="mysql://gamejournal_user:sua_senha@localhost:3306/game_journal_shadow"
+JWT_SECRET=uma_chave_secreta_longa
+RAWG_API_KEY=sua_chave_rawg
 ```
 
-Replace `YOUR_USERNAME` with your GitHub username.
-
-### 2. Configure the database
-
-Create a MySQL database and a dedicated user for the application.
-
-```sql
-CREATE DATABASE game_journal;
-CREATE DATABASE game_journal_shadow;
-
-CREATE USER 'gamejournal_user'@'localhost'
-IDENTIFIED BY 'YOUR_PASSWORD';
-
-GRANT ALL PRIVILEGES ON game_journal.*
-TO 'gamejournal_user'@'localhost';
-
-GRANT ALL PRIVILEGES ON game_journal_shadow.*
-TO 'gamejournal_user'@'localhost';
-```
-
-Replace `YOUR_PASSWORD` with a strong password.
-
-### 3. Configure environment variables
-
-Navigate to the backend directory:
-
-```bash
-cd backend
-```
-
-On PowerShell, create your local environment file:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Edit `.env` and replace the example credentials with your local MySQL credentials.
-
-### 4. Install dependencies
+Instale as dependências e prepare o banco:
 
 ```bash
 npm install
-```
-
-### 5. Apply database migrations
-
-```bash
-npx prisma migrate dev
-npx prisma generate
-```
-
-### 6. Start the development server
-
-```bash
+npm run db:generate
+npm run db:migrate
 npm run dev
 ```
 
-The API will be available at:
+Abra `http://localhost:3000`.
 
-`http://localhost:3000`
+## API
 
-## API Endpoints
+| Método | Rota | Uso |
+| --- | --- | --- |
+| GET | `/api/health` | Estado do serviço |
+| POST | `/api/auth/register` | Cadastro |
+| POST | `/api/auth/login` | Login e emissão de token JWT |
+| GET | `/api/auth/me` | Perfil autenticado |
+| GET | `/api/games` | Jogos salvos |
+| GET | `/api/games/search?query=...` | Busca no RAWG |
+| POST | `/api/games/import` | Importa um jogo do RAWG |
+| GET, POST | `/api/library` | Lista e adiciona jogos à biblioteca |
+| PATCH | `/api/library/:gameId` | Atualiza status de um jogo |
 
-| Method | Endpoint  | Description                       |
-| ------ | --------- | --------------------------------- |
-| GET    | `/health` | Checks whether the API is running |
+As rotas de perfil e biblioteca exigem `Authorization: Bearer <token>`. Os estados aceitos para um jogo são `WANT_TO_PLAY`, `PLAYING`, `COMPLETED` e `DROPPED`.
 
-### Health Check
+## Estrutura
 
-Request:
+- `src/app`: páginas Next.js e API Route Handlers.
+- `src/lib`: autenticação, Prisma e integração RAWG usados no servidor.
+- `prisma`: schema e migrations do banco.
 
-```http
-GET /health
-```
-
-Example response:
-
-```json
-{
-  "status": "ok",
-  "message": "GameJournal API is running"
-}
-```
-
-## Project Structure
-
-```text
-game-journal/
-├── backend/
-│   ├── prisma/
-│   │   ├── migrations/
-│   │   └── schema.prisma
-│   ├── src/
-│   │   ├── config/
-│   │   ├── middlewares/
-│   │   ├── modules/
-│   │   ├── shared/
-│   │   ├── app.ts
-│   │   ├── server.ts
-│   │   └── test
-│   ├── .env.example
-│   ├── package.json
-│   ├── prisma.config.ts
-│   └── tsconfig.json
-├── .gitignore
-└── README.md
-```
-
-## Goals
-
-GameJournal is an ongoing learning and portfolio project. Its main goals are to practice full-stack development, REST API design, relational data modeling, external API consumption, and sound software engineering practices.
-
-More features and documentation will be added as development progresses.
+O servidor Express foi substituído pelos handlers do Next.js. O schema e o histórico de migrations Prisma foram movidos para `prisma/`.
